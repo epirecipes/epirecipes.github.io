@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>epirecipes: open-source suite for epidemiological modeling in Julia</title>
+<meta name="description" content="An open-source Julia suite and cookbook for infectious disease modeling: stochastic Sellke processes, reproduction numbers, contact matrices, network epidemics, agent-based models, categorical interventions, outbreak line lists, and executable courses.">
+<meta property="og:title" content="epirecipes">
+<meta property="og:description" content="Open-source Julia packages, cookbooks, and courses for epidemiological modeling — from compartmental ODEs and network epidemics to categorical interventions and agent-based simulations.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://epirecip.es/">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=1">
+<script>
+  // Apply a saved theme before first paint.
+  try {
+    var t = localStorage.getItem("epirecipes-theme");
+    if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to overview</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="epirecipes home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <path d="M4 24c5 0 7-16 12-16s7 16 12 16" fill="currentColor" opacity=".14"/>
+        <path d="M4 24c5 0 7-16 12-16s7 16 12 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="16" cy="8" r="2.2" fill="var(--signal)"/>
+      </svg>
+      <span>epirecipes</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="packages.html">Packages</a>
+      <a href="matrix.html">Matrices</a>
+      <a href="#install">Install</a>
+      <a href="https://epirecip.es/old-site/">Old site</a>
+      <a href="https://github.com/epirecipes">GitHub</a>
+    </nav>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <canvas id="hero-epi" aria-hidden="true"></canvas>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Open-source epidemiological modeling &amp; cookbooks in Julia</p>
+      <h1>Recipes for modeling epidemics</h1>
+      <p class="lede">
+        epirecipes is a composable Julia suite and cookbook spanning stochastic Sellke dynamics,
+        symbolic reproduction numbers, contact matrices, edge- and node-based network epidemics,
+        agent-based simulation, Lean-verified categorical interventions, and executable courses.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="packages.html">Browse <span data-stat="packages"></span> repositories &rarr;</a>
+        <a class="btn" href="matrix.html">Scale &amp; Compatibility matrices</a>
+        <a class="btn" href="#install">Install packages</a>
+      </div>
+    </div>
+    <p class="ca-note wrap">Background: a stochastic SIR epidemic on a contact network, running live.</p>
+  </section>
+
+  <section id="overview" class="section">
+    <div class="wrap">
+      <h2>Ecosystem families</h2>
+      <p class="section-lede">
+        Selected packages, cookbooks, and courses grouped into five epidemiological modeling families.
+        Select any family to filter the catalogue, or click a package pill to inspect its card.
+      </p>
+      <div class="pillar-grid" id="family-overview"></div>
+      <noscript>
+        <p>Browse every repository directly at
+        <a href="https://github.com/orgs/epirecipes/repositories">github.com/epirecipes</a>.</p>
+      </noscript>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="portal-links">
+        <article class="portal-card">
+          <p class="eyebrow">Catalogue &amp; Task Guide</p>
+          <h3>Find the right package or recipe</h3>
+          <p class="muted">
+            Search across all <span data-stat="packages"></span> selected repositories by method,
+            model, or keyword, filter by family or role, or start from a modeling question in the task guide.
+          </p>
+          <div class="callout-actions">
+            <a class="btn primary" href="packages.html">Open package catalogue</a>
+            <a class="btn" href="packages.html#guide">Task guide</a>
+          </div>
+        </article>
+        <article class="portal-card">
+          <p class="eyebrow">Architecture &amp; Compatibility</p>
+          <h3>Compare across scales &amp; CI</h3>
+          <p class="muted">
+            Inspect the Epidemiological Scale &times; Workflow Stage map alongside the auto-generated
+            Julia compatibility, Lean 4 proof, Catlab, vignette, CI, and weakdep matrix.
+          </p>
+          <div class="callout-actions">
+            <a class="btn primary" href="matrix.html#map">Scale &times; Workflow map</a>
+            <a class="btn" href="matrix.html#compatibility">Compatibility matrix</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="section">
+    <div class="wrap two-col">
+      <div>
+        <h2>Installing packages</h2>
+        <p>
+          All epirecipes Julia packages can be installed directly from GitHub using Julia's built-in
+          <code>Pkg</code> manager. Most packages target <strong>Julia 1.10+</strong> or
+          <strong>Julia 1.11+</strong>; check the <a href="matrix.html#compatibility">compatibility matrix</a>
+          for per-package versions and optional weak-dependency extensions.
+        </p>
+        <p>
+          Every Julia card in the <a href="packages.html">package catalogue</a> includes a
+          <em>Copy install</em> button for one-click installation. Looking for the original 2018 Turing workshop site?
+          Visit the <a href="https://epirecip.es/old-site/">archived old site</a>.
+        </p>
+      </div>
+      <div class="install-stack">
+        <div class="code">
+          <div class="code-head"><span>Direct GitHub URL install (compartmental &amp; analytic)</span><button type="button" class="copy" data-copy-from="install-core">Copy</button></div>
+<pre id="install-core"><code>using Pkg
+Pkg.add([
+    PackageSpec(url="https://github.com/epirecipes/Sellke.jl"),
+    PackageSpec(url="https://github.com/epirecipes/ReproductiveNumbers.jl"),
+])
+
+using Sellke, ReproductiveNumbers</code></pre>
+        </div>
+        <div class="code">
+          <div class="code-head"><span>Network epidemics &amp; categorical interventions</span><button type="button" class="copy" data-copy-from="install-net">Copy</button></div>
+<pre id="install-net"><code>using Pkg
+Pkg.add([
+    PackageSpec(url="https://github.com/epirecipes/ContACT.jl"),
+    PackageSpec(url="https://github.com/epirecipes/CategoricalInterventions.jl"),
+])
+
+using ContACT, CategoricalInterventions</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p>
+      <strong>epirecipes</strong> is an open-source ecosystem and cookbook for epidemiological modeling in Julia and beyond.
+      Source for this site and all packages is on <a href="https://github.com/epirecipes">GitHub</a>.
+      Looking for the original 2018 workshop page? Visit the <a href="https://epirecip.es/old-site/">old site archive</a>.
+    </p>
+    <p class="muted">Found a mistake, or a repository missing from the guide? <a href="https://github.com/epirecipes/epirecipes.github.io/issues">Open an issue</a>.</p>
+  </div>
+</footer>
+
+<script src="assets/matrix.js?v=1"></script>
+<script src="assets/packages.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>

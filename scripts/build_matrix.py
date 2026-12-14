@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Generate assets/matrix.js from local epirecipes Julia package checkouts.
+
+Usage:
+    python3 scripts/build_matrix.py /path/to/workspace
+    python3 scripts/build_matrix.py /path/to/workspace --all
+"""
+
+import argparse
+import glob
+import json
+import os
+import re
+
+
+def parse_project_toml(path):
+    sec = ""
+    out = {
+        "name": None,
+        "version": "?",
+        "julia": "?",
+        "deps": [],
+        "weakdeps": [],
+        "extensions": {},
+    }
+    with open(path, encoding="utf-8") as f:
+        for raw in f:
+            line = raw.split("#", 1)[0].strip()
+            if not line:
+                continue
+            m = re.match(r"^\[([^\]]+)\]$", line)
+            if m:
+                sec = m.group(1).strip()
+                continue
+            if "=" not in line:
+                continue
+            k, v = [x.strip() for x in line.split("=", 1)]
+            if sec == "":
+                if k == "name":
+                    out["name"] = v.strip('"')
+                elif k == "version":
+                    out["version"] = v.strip('"')
+            elif sec == "compat" and k == "julia":
+                out["julia"] = v.strip('"')
+            elif sec == "deps":
+                out["deps"].append(k)
+            elif sec == "weakdeps":
+                out["weakdeps"].append(k)
+            elif sec == "extensions":
+                out["extensions"][k] = v
+    return out
+
+
+def detect_ci_workflow(repo_dir):
+    wf_dir = os.path.join(repo_dir, ".github", "workflows")
+    if not os.path.isdir(wf_dir):
+        return None
+    files = sorted(f for f in os.listdir(wf_dir) if f.endswith((".yml", ".yaml")))
+    for preferred in ("CI.yml", "ci.yml", "CI.yaml", "ci.yaml"):
+        if preferred in files:
+            return preferred
+    return None
+
+
+def count_vignettes(repo_dir):
+    vdir = os.path.join(repo_dir, "vignettes")
+    if not os.path.isdir(vdir):
+        return 0
+    qmds = glob.glob(os.path.join(vdir, "**", "*.qmd"), recursive=True)
+    return sum(1 for q in qmds if os.path.basename(q) != "index.qmd")
+
+
+def has_lean_proofs(repo_dir):
+    if os.path.isdir(os.path.join(repo_dir, "proofs")):
+        return True
+    return bool(glob.glob(os.path.join(repo_dir, "**", "*.lean"), recursive=True))
+
+
+def load_catalogued_names(packages_js_path):
+    if not os.path.isfile(packages_js_path):
+        return None
+    with open(packages_js_path, encoding="utf-8") as f:
+        text = f.read()
+    m = re.search(r"PACKAGES\s*:\s*\[(.*)\]\s*,?\s*\}\s*;", text, re.S)
+    if not m:
+        return None
+    return set(re.findall(r'name\s*:\s*"([^"]+)"', m.group(1)))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "workspace",
+        nargs="?",
+        default=os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")),
+        help="Directory containing local *.jl package checkouts",
+    )
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="Include all local *.jl packages instead of filtering to assets/packages.js",
+    )
+    args = parser.parse_args()
+
+    site_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    out_path = os.path.join(site_root, "assets", "matrix.js")
+    packages_js = os.path.join(site_root, "assets", "packages.js")
+    catalogued = None if args.all else load_catalogued_names(packages_js)
+
+    raw_pkgs = {}
+    for pt in sorted(glob.glob(os.path.join(args.workspace, "*.jl", "Project.toml"))):
+        repo_dir = os.path.dirname(pt)
+        repo = os.path.basename(repo_dir)
+        if catalogued is not None and repo not in catalogued:
+            continue
+        info = parse_project_toml(pt)
+        if not info["name"]:
+            continue
+        info["repo"] = repo
+        info["repo_dir"] = repo_dir
+        raw_pkgs[repo] = info
+
+    pkg_to_repo = {info["name"]: repo for repo, info in raw_pkgs.items()}
+
+    matrix = {}
+    for repo, info in sorted(raw_pkgs.items()):
+        repo_dir = info["repo_dir"]
+        epi_deps = sorted(pkg_to_repo[d] for d in info["deps"] if d in pkg_to_repo)
+        epi_weak = sorted(pkg_to_repo[w] for w in info["weakdeps"] if w in pkg_to_repo)
+        ext_weak = sorted(w for w in info["weakdeps"] if w not in pkg_to_repo)
+        catlab = any(d in info["deps"] for d in ("Catlab", "GATlab", "ACSets"))
+        lean = has_lean_proofs(repo_dir)
+        ci_wf = detect_ci_workflow(repo_dir)
+        n_vigs = count_vignettes(repo_dir)
+
+        matrix[repo] = {
+            "pkg": info["name"],
+            "version": info["version"],
+            "julia": info["julia"],
+            "catlab": catlab,
+            "lean": lean,
+            "ci": ci_wf,
+            "vignettes": n_vigs,
+            "epiDeps": epi_deps,
+            "epiWeak": epi_weak,
+            "extWeak": ext_weak,
+        }
+
+    header = (
+        "/* Auto-generated by scripts/build_matrix.py from local Project.toml files.\n"
+        " * Do not hand-edit; re-run scripts/build_matrix.py to refresh.\n"
+        " */\n"
+        "window.EPIRECIPES_MATRIX = "
+    )
+    payload = json.dumps(matrix, indent=2, sort_keys=True)
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(header + payload + ";\n")
+
+    print(
+        f"Wrote {out_path}: {len(matrix)} Julia packages, "
+        f"{sum(len(v['epiDeps']) + len(v['epiWeak']) for v in matrix.values())} internal links, "
+        f"{sum(len(v['extWeak']) for v in matrix.values())} external weakdeps, "
+        f"{sum(1 for v in matrix.values() if v['lean'])} Lean 4 proof suites, "
+        f"{sum(v['vignettes'] for v in matrix.values())} Quarto vignettes."
+    )
+
+
+if __name__ == "__main__":
+    main()

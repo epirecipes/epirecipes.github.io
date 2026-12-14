@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packages — epirecipes</title>
+<meta name="description" content="Searchable package catalogue and task guide for the epirecipes ecosystem: compartmental and stochastic models, contact networks, agent-based models, outbreak line lists, and cookbooks.">
+<meta property="og:title" content="epirecipes — Package Catalogue">
+<meta property="og:description" content="Browse, search, and filter selected epirecipes Julia packages, cookbooks, and courses by family, role, or modeling task.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://epirecip.es/packages.html">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=1">
+<script>
+  // Apply a saved theme before first paint.
+  try {
+    var t = localStorage.getItem("epirecipes-theme");
+    if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#catalogue">Skip to packages</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="epirecipes home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <path d="M4 24c5 0 7-16 12-16s7 16 12 16" fill="currentColor" opacity=".14"/>
+        <path d="M4 24c5 0 7-16 12-16s7 16 12 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="16" cy="8" r="2.2" fill="var(--signal)"/>
+      </svg>
+      <span>epirecipes</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="index.html">Overview</a>
+      <a href="packages.html" aria-current="page">Packages</a>
+      <a href="matrix.html">Matrices</a>
+      <a href="index.html#install">Install</a>
+      <a href="https://epirecip.es/old-site/">Old site</a>
+      <a href="https://github.com/epirecipes">GitHub</a>
+    </nav>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="back-link"><a href="index.html">&larr; Back to overview</a></p>
+      <p class="eyebrow">Package Catalogue &amp; Task Guide</p>
+      <h1>The packages &amp; cookbooks</h1>
+      <p class="lede">
+        Search and filter <span data-stat="packages"></span> curated epirecipes repositories across five families.
+        Cards surface version, Julia compatibility, Lean 4 proofs, Catlab integration, Quarto vignettes, live docs, CI status, and weakdep extensions.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#catalogue">Filter packages</a>
+        <a class="btn" href="#guide">What do you want to do?</a>
+        <a class="btn" href="matrix.html">Scale &amp; Compatibility matrices &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalogue" class="section catalogue-section">
+    <div class="filters" id="filters">
+      <div class="wrap filters-inner">
+        <label class="search">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="sr-only">Search packages</span>
+          <input id="q" type="search" placeholder="Search packages, methods, keywords…" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </label>
+        <div class="chips" id="family-chips" role="group" aria-label="Filter by family"></div>
+        <div class="chips roles" id="role-chips" role="group" aria-label="Filter by role"></div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+      <div id="families"></div>
+      <div class="empty" id="empty" hidden>
+        <p>No packages match. <button type="button" class="link" id="clear-filters">Clear filters</button></p>
+      </div>
+      <section class="family" id="uncatalogued" hidden>
+        <header class="family-head">
+          <h3>New on GitHub</h3>
+          <p>Public repositories in the organization that this guide has not catalogued yet.</p>
+        </header>
+        <div class="grid" id="uncatalogued-grid"></div>
+      </section>
+      <noscript>
+        <p>This catalogue is rendered with JavaScript. You can also browse every repository at
+        <a href="https://github.com/orgs/epirecipes/repositories">github.com/epirecipes</a>.</p>
+      </noscript>
+    </div>
+  </section>
+
+  <section id="guide" class="section">
+    <div class="wrap">
+      <h2>What do you want to do?</h2>
+      <p class="section-lede">Start from the epidemiological question or workflow. Each answer jumps straight to the relevant cards above.</p>
+      <ul class="tasks" id="tasks"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p>
+      <strong>epirecipes</strong> is an open-source ecosystem and cookbook for epidemiological modeling in Julia and beyond.
+      Source for this site and all packages is on <a href="https://github.com/epirecipes">GitHub</a>.
+      Looking for the original 2018 workshop page? Visit the <a href="https://epirecip.es/old-site/">old site archive</a>.
+    </p>
+    <p class="muted">Found a mistake, or a repository missing from the guide? <a href="https://github.com/epirecipes/epirecipes.github.io/issues">Open an issue</a>.</p>
+  </div>
+</footer>
+
+<script src="assets/matrix.js?v=1"></script>
+<script src="assets/packages.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>

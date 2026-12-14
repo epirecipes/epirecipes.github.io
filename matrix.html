@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrices — epirecipes</title>
+<meta name="description" content="Epidemiological Scale × Workflow Stage map and auto-generated compatibility, Lean 4 proof, Catlab, CI, and weak-dependency extension matrix for epirecipes.">
+<meta property="og:title" content="epirecipes — Scale &amp; Compatibility Matrices">
+<meta property="og:description" content="Epidemiological Scale × Workflow map and compatibility, CI &amp; weak-dependency extension matrix for epirecipes Julia packages.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://epirecip.es/matrix.html">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=1">
+<script>
+  // Apply a saved theme before first paint.
+  try {
+    var t = localStorage.getItem("epirecipes-theme");
+    if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#map">Skip to matrices</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="epirecipes home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+        <path d="M4 24c5 0 7-16 12-16s7 16 12 16" fill="currentColor" opacity=".14"/>
+        <path d="M4 24c5 0 7-16 12-16s7 16 12 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="16" cy="8" r="2.2" fill="var(--signal)"/>
+      </svg>
+      <span>epirecipes</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="index.html">Overview</a>
+      <a href="packages.html">Packages</a>
+      <a href="matrix.html" aria-current="page">Matrices</a>
+      <a href="index.html#install">Install</a>
+      <a href="https://epirecip.es/old-site/">Old site</a>
+      <a href="https://github.com/epirecipes">GitHub</a>
+    </nav>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="back-link"><a href="index.html">&larr; Back to overview</a></p>
+      <p class="eyebrow">Architecture, Compatibility &amp; Extensions</p>
+      <h1>Ecosystem matrices</h1>
+      <p class="lede">
+        Cross-cutting views of the curated epirecipes Julia suite.
+        Click any package pill to open its card in the <a href="packages.html">package catalogue</a>.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#map">Scale &times; Workflow map</a>
+        <a class="btn" href="#compatibility">Compatibility &amp; CI matrix</a>
+        <a class="btn" href="packages.html">Browse <span data-stat="packages"></span> repositories &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="map" class="section">
+    <div class="wrap">
+      <h2>Epidemiological scale &times; workflow stage</h2>
+      <p class="section-lede">
+        Where each selected package, cookbook, and study sits across four epidemiological scales and four modeling stages.
+        Click any pill to jump straight to its catalogue card.
+      </p>
+      <div id="scale-map" class="scale-map-wrap"></div>
+    </div>
+  </section>
+
+  <section id="compatibility" class="section">
+    <div class="wrap">
+      <h2>Compatibility, CI &amp; weakdep extension matrix</h2>
+      <p class="section-lede">
+        Auto-generated directly from every Julia package's <code>Project.toml</code>, Lean 4 proof suites, Quarto vignettes, and GitHub Actions workflows.
+      </p>
+      <div class="matrix-controls">
+        <label class="search matrix-search">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="sr-only">Filter matrix by package or weakdep</span>
+          <input id="matrix-q" type="search" placeholder="Filter packages, weakdeps, Lean 4, Catlab…" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </label>
+        <div class="chips" id="matrix-chips" role="group" aria-label="Filter compatibility matrix"></div>
+        <span class="matrix-count muted" id="matrix-count" aria-live="polite"></span>
+      </div>
+      <div class="matrix-scroll">
+        <table class="matrix-table" id="matrix-table">
+          <thead>
+            <tr>
+              <th>Package</th>
+              <th>Version</th>
+              <th>Julia</th>
+              <th>Architecture</th>
+              <th>Vignettes</th>
+              <th>CI</th>
+              <th>Docs</th>
+              <th>epirecipes links</th>
+              <th>External weakdeps</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p>
+      <strong>epirecipes</strong> is an open-source ecosystem and cookbook for epidemiological modeling in Julia and beyond.
+      Source for this site and all packages is on <a href="https://github.com/epirecipes">GitHub</a>.
+      Looking for the original 2018 workshop page? Visit the <a href="https://epirecip.es/old-site/">old site archive</a>.
+    </p>
+    <p class="muted">Found a mistake, or a repository missing from the guide? <a href="https://github.com/epirecipes/epirecipes.github.io/issues">Open an issue</a>.</p>
+  </div>
+</footer>
+
+<script src="assets/matrix.js?v=1"></script>
+<script src="assets/packages.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>
