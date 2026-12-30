@@ -138,7 +138,7 @@ window.EPIRECIPES = {
         cells: [
           ["Outbreaks.jl", "Odin.jl"],
           ["Sellke.jl", "Odin.jl", "chaos-measles"],
-          ["Sellke.jl", "ReproductiveNumbers.jl", "Odin.jl", "chaos-measles"],
+          ["Sellke.jl", "ReproductiveNumbers.jl", "Odin.jl", "RenyiTransferEntropy.jl", "chaos-measles"],
           ["epicookbook", "sir-julia", "odin-mtk-vignettes", "modeling-epidemics-julia"],
         ],
       },
@@ -167,6 +167,10 @@ window.EPIRECIPES = {
     {
       want: "Define, simulate, and fit compartmental infectious disease models using an odin2/dust2/monty-style Julia toolkit",
       use: ["Odin.jl", "odin-mtk-vignettes"],
+    },
+    {
+      want: "Quantify directed spatial or covariate information flows, separate confounding waves, and build lag-aware epidemic nowcasts and forecasts with Rényi transfer entropy",
+      use: ["RenyiTransferEntropy.jl"],
     },
     {
       want: "Build, compose, and differentiate structured contact matrices using applied category theory",
@@ -221,6 +225,15 @@ window.EPIRECIPES = {
       blurb:
         "Julia toolkit for defining, simulating, and fitting compartmental infectious disease models — porting the odin2, dust2, and monty workflow with 76 vignettes and SciML/Turing/Catlab integration.",
       tags: "odin odin2 dust dust2 monty compartmental fitting inference mcmc hmc catlab",
+    },
+    {
+      name: "RenyiTransferEntropy.jl",
+      family: "compartmental",
+      role: "method",
+      docs: true,
+      blurb:
+        "Zero-dependency pure-Julia Rényi transfer entropy for infectious disease spatial flows, seasonal and macro-wave confounding control, lag-aware forecast screening, and exposure-weighted Mack (1993) delay nowcasting, with 7 Quarto vignettes and an optional Associations.jl extension.",
+      tags: "renyi transfer entropy information flow spatial epidemiology forecasting nowcasting mack chain ladder measles surrogates associations",
     },
     {
       name: "chaos-measles",

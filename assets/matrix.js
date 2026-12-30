@@ -133,6 +133,20 @@ window.EPIRECIPES_MATRIX = {
     "version": "0.3.0",
     "vignettes": 0
   },
+  "RenyiTransferEntropy.jl": {
+    "catlab": false,
+    "ci": "CI.yml",
+    "epiDeps": [],
+    "epiWeak": [],
+    "extWeak": [
+      "Associations"
+    ],
+    "julia": "1.10",
+    "lean": false,
+    "pkg": "RenyiTransferEntropy",
+    "version": "0.2.0",
+    "vignettes": 7
+  },
   "ReproductiveNumbers.jl": {
     "catlab": false,
     "ci": "CI.yml",
