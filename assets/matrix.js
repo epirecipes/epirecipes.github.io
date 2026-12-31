@@ -144,8 +144,8 @@ window.EPIRECIPES_MATRIX = {
     "julia": "1.10",
     "lean": false,
     "pkg": "RenyiTransferEntropy",
-    "version": "0.2.0",
-    "vignettes": 7
+    "version": "0.6.0",
+    "vignettes": 15
   },
   "ReproductiveNumbers.jl": {
     "catlab": false,

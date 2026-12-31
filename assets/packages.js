@@ -232,8 +232,8 @@ window.EPIRECIPES = {
       role: "method",
       docs: true,
       blurb:
-        "Zero-dependency pure-Julia Rényi transfer entropy for infectious disease spatial flows, seasonal and macro-wave confounding control, lag-aware forecast screening, and exposure-weighted Mack (1993) delay nowcasting, with 7 Quarto vignettes and an optional Associations.jl extension.",
-      tags: "renyi transfer entropy information flow spatial epidemiology forecasting nowcasting mack chain ladder measles surrogates associations",
+        "Zero-dependency pure-Julia Rényi and Arimoto–Rényi transfer entropy for infectious disease spatial flows, seasonal and macro-wave confounding control, nonparametric block-bootstrap/BCa and Bayesian Context Tree uncertainty, exceedance threshold profiles, mid-PIT directional companions, lag-aware forecast screening, and Mack (1993) delay nowcasting, with 15 Quarto vignettes and an optional Associations.jl extension.",
+      tags: "renyi arimoto transfer entropy information flow spatial epidemiology forecasting nowcasting mack chain ladder measles tycho surrogates uncertainty bootstrap bct directional thresholds associations",
     },
     {
       name: "chaos-measles",
